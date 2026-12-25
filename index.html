@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sushi &amp; Noodles | المنيو والطلبات - جمصه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #131317;
+      --surface-light: #1b1b22;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.25);
+      --gold-hover: #f0c954;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --border: #22222a;
+      --danger: #ef4444;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      direction: rtl;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11, 11, 13, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-soft);
+      z-index: 1000;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Playfair Display', 'Cairo', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+    .nav {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+    .nav a:hover { color: var(--gold); }
+    .cart-badge {
+      background: var(--gold);
+      color: #000;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 8rem 1.5rem 3.5rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #1c180e 0%, var(--bg) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-frame {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--gold-soft);
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', 'Cairo', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 0.4rem;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .delivery-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.4rem 1.2rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+    .category-section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 85px;
+    }
+    .category-header {
+      border-bottom: 1px solid var(--gold-soft);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .category-header h2 {
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+    .category-header span.en {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+    .category-note {
+      width: 100%;
+      font-size: 0.9rem;
+      color: #d4d4d8;
+      margin-top: 0.3rem;
+    }
+
+    /* Menu Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.12);
+    }
+    .card-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      background: #18181c;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-img {
+      transform: scale(1.04);
+    }
+    .card-content {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-bottom: 0.2rem;
+    }
+    .card-title-ar {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .card-title-en {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.5px;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: #d4d4d8;
+      margin-bottom: 0.4rem;
+    }
+    .card-desc-en {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      direction: ltr;
+      text-align: left;
+      flex: 1;
+    }
+    .btn-add {
+      width: 100%;
+      padding: 0.65rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-add:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* Sauce Cards */
+    .sauce-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .sauce-card .card-img-wrapper {
+      height: 140px;
+    }
+
+    /* Order Section */
+    .order-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 600px;
+      margin: 2rem auto 0;
+    }
+    .order-wrapper h2 {
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      text-align: center;
+      font-size: 1.6rem;
+    }
+    .order-delivery-note {
+      text-align: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1.3rem;
+    }
+    .cart-summary {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--gold);
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+      color: #d4d4d8;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .payment-methods label {
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .payment-methods input { margin-left: 0.4rem; }
+    .btn-whatsapp {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--whatsapp);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.2s;
+    }
+    .btn-whatsapp:hover { background: var(--whatsapp-hover); }
+    .wa-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav a:not(.cart-badge) { display: none; }
+      .hero h1 { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">SUSHI &amp; NOODLES</div>
+      <nav class="nav">
+        <a href="#sushi">السوشي</a>
+        <a href="#noodles">النودلز</a>
+        <a href="#salads">السلطات</a>
+        <a href="#sauces">الصوصات</a>
+        <a href="#order" class="cart-badge">السلة (<span id="cartCount">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-frame">
+      <h1>Sushi &amp; Noodles</h1>
+      <p>منيو السوشي والنودلز الطازج — محضّر بعناية من أجود المكونات</p>
+      <div class="delivery-badge">🛵 التوصيل متاح داخل جمصه فقط</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- SUSHI -->
+    <section id="sushi" class="category-section">
+      <div class="category-header">
+        <div>
+          <h2>قسم السوشي</h2>
+          <p class="category-note">أساس كل رول: ورق نوري، أرز سوشي، جبنة كريمي، خيار، جزر، وأفوكادو — متاح تغليف كلاسيك أو كريسبي خارجي.</p>
+        </div>
+        <span class="en">SUSHI ROLLS</span>
+      </div>
+      <div class="menu-grid" id="sushi-grid"></div>
+    </section>
+
+    <!-- NOODLES -->
+    <section id="noodles" class="category-section">
+      <div class="category-header">
+        <div>
+          <h2>قسم النودلز</h2>
+          <p class="category-note">مكرونة شرائط (فوتشيني) مع بصل أبيض وفلفل ألوان، متبلة بصوص الووك الخاص (صويا صوص، بابريكا، فلفل أسود، لمسة سكر وكاتشب) مع رشة سمسم.</p>
+        </div>
+        <span class="en">WOK NOODLES</span>
+      </div>
+      <div class="menu-grid" id="noodles-grid"></div>
+    </section>
+
+    <!-- SALADS -->
+    <section id="salads" class="category-section">
+      <div class="category-header">
+        <h2>السلطات</h2>
+        <span class="en">FRESH SALADS</span>
+      </div>
+      <div class="menu-grid" id="salads-grid"></div>
+    </section>
+
+    <!-- SAUCES & EXTRAS -->
+    <section id="sauces" class="category-section">
+      <div class="category-header">
+        <h2>الصوصات والإضافات</h2>
+        <span class="en">SAUCES &amp; EXTRAS</span>
+      </div>
+      <div class="sauce-grid" id="sauces-grid"></div>
+    </section>
+
+    <!-- ORDER SECTION -->
+    <section id="order" class="category-section">
+      <div class="order-wrapper">
+        <h2>تفاصيل الطلب | Order Details</h2>
+        <p class="order-delivery-note">📍 التوصيل داخل جمصه</p>
+
+        <div class="cart-summary" id="cartSummary">
+          <div id="cartItems" style="color: var(--muted); text-align: center;">السلة فارغة حالياً — أضف أصنافك من المنيو بالأعلى.</div>
+          <div class="cart-total">
+            <span>الإجمالي</span>
+            <span id="cartTotal">0 ج.م</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerName">الاسم الكامل</label>
+          <input type="text" id="customerName" placeholder="أدخل اسمك">
+        </div>
+        <div class="form-group">
+          <label for="deliveryAddress">عنوان التوصيل (داخل جمصه)</label>
+          <input type="text" id="deliveryAddress" placeholder="المنطقة داخل جمصه - الشارع - رقم المبنى والشقة">
+        </div>
+        <div class="form-group">
+          <label for="orderNotes">ملاحظات (مثال: تغليف السوشي كلاسيك أو كريسبي)</label>
+          <textarea id="orderNotes" rows="2" placeholder="اكتب أي تعديل أو ملاحظة هنا..."></textarea>
+        </div>
+
+        <label style="font-size: 0.92rem; color: #d4d4d8;">طريقة الدفع</label>
+        <div class="payment-methods">
+          <label><input type="radio" name="payment" value="InstaPay" checked> InstaPay</label>
+          <label><input type="radio" name="payment" value="Fawry"> Fawry</label>
+        </div>
+
+        <button class="btn-whatsapp" onclick="sendToWhatsApp()">📲 إرسال الطلب عبر واتساب</button>
+        <p class="wa-note">عند الضغط سيتم فتح محادثة واتساب وفيها تفاصيل طلبك جاهزة للإرسال.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Sushi &amp; Noodles — التوصيل داخل جمصه
+  </footer>
+
+  <script>
+    const whatsappNumber = '201004758341';
+
+    const menuData = {
+      sushi: [
+        {
+          img: 's1.jpeg',
+          nameAr: 'شريمب كريسبي رول',
+          nameEn: 'Crispy Shrimp Roll',
+          price: 30,
+          descAr: 'جمبري كريسبي مقرمش مع أفوكادو، خيار، جزر، وجبنة كريمي داخل ورق النوري والأرز. متاح كلاسيك أو كريسبي خارجي.',
+          descEn: 'Crispy shrimp, avocado, cucumber, carrot, and cream cheese in nori & sushi rice. Classic or crispy outer coat.'
+        },
+        {
+          img: 's2.jpeg',
+          nameAr: 'كلاسيك شريمب رول',
+          nameEn: 'Classic Shrimp Roll',
+          price: 30,
+          descAr: 'جمبري متبل طري مع شرائح أفوكادو، خيار، جزر، وجبنة كريمي. متاح كلاسيك أو كريسبي خارجي.',
+          descEn: 'Seasoned shrimp, fresh avocado, cucumber, carrot, and cream cheese. Classic or crispy outer coat.'
+        },
+        {
+          img: 's3.jpeg',
+          nameAr: 'كريسبي فيليه رول',
+          nameEn: 'Crispy Fillet Roll',
+          price: 25,
+          descAr: 'سمك فيليه مقرمش ذهبي مع أفوكادو، خيار، جزر، وجبنة كريمي. متاح كلاسيك أو كريسبي خارجي.',
+          descEn: 'Golden crispy fish fillet, avocado, cucumber, carrot, and cream cheese. Classic or crispy outer coat.'
+        },
+        {
+          img: 's4.jpeg',
+          nameAr: 'تونة رول',
+          nameEn: 'Tuna Roll',
+          price: 20,
+          descAr: 'تونة طازجة متبلة مع شرائح أفوكادو، خيار، جزر، وجبنة كريمي داخل ورق النوري والأرز.',
+          descEn: 'Seasoned tuna, avocado, cucumber, carrot, and cream cheese wrapped in nori and sushi rice.'
+        },
+        {
+          img: 's5.jpeg',
+          nameAr: 'كراب رول (كابوريا)',
+          nameEn: 'Crab Stick Roll',
+          price: 20,
+          descAr: 'أصابع كابوريا مع أفوكادو، خيار، جزر، وجبنة كريمي. متاح كلاسيك أو كريسبي خارجي.',
+          descEn: 'Crab sticks, avocado, cucumber, carrot, and cream cheese. Classic or crispy outer coat.'
+        },
+        {
+          img: 's6.jpeg',
+          nameAr: 'تشيكن رول (دجاج)',
+          nameEn: 'Chicken Roll',
+          price: 20,
+          descAr: 'دجاج متبل مع أفوكادو، خيار، جزر، وجبنة كريمي. متاح كلاسيك أو كريسبي خارجي.',
+          descEn: 'Seasoned chicken, avocado, cucumber, carrot, and cream cheese. Classic or crispy outer coat.'
+        }
+      ],
+      noodles: [
+        {
+          img: 'n1.jpeg',
+          nameAr: 'نودلز جمبري كريسبي',
+          nameEn: 'Crispy Shrimp Noodles',
+          price: 170,
+          descAr: 'مكرونة شرائط (فوتشيني) مع بصل أبيض وفلفل ألوان وصوص الووك الخاص، تعلوها قطع جمبري كريسبي ورشة سمسم.',
+          descEn: 'Fettuccine ribbons stir-fried with white onion, bell peppers, and house wok sauce, topped with crispy shrimp & sesame.'
+        },
+        {
+          img: 'n2.jpeg',
+          nameAr: 'نودلز دجاج كريسبي',
+          nameEn: 'Crispy Chicken Noodles',
+          price: 140,
+          descAr: 'مكرونة شرائط (فوتشيني) مع بصل أبيض وفلفل ألوان وصوص الووك الخاص، تعلوها قطع دجاج كريسبي ورشة سمسم.',
+          descEn: 'Fettuccine ribbons stir-fried with white onion, bell peppers, and house wok sauce, topped with crispy chicken & sesame.'
+        }
+      ],
+      salads: [
+        {
+          img: 'sa1.jpeg',
+          nameAr: 'سلطة كابوريا',
+          nameEn: 'Crab Salad',
+          price: 60,
+          descAr: 'أصابع كابوريا متبلة مع خضار طازج وصوص كريمي خفيف.',
+          descEn: 'Crab sticks tossed with fresh veggies and a light creamy dressing.'
+        },
+        {
+          img: 'sa2.jpeg',
+          nameAr: 'سلطة تونة',
+          nameEn: 'Tuna Salad',
+          price: 60,
+          descAr: 'تونة طازجة مع خضار مقرمش وتتبيلة خاصة.',
+          descEn: 'Fresh tuna with crunchy veggies and special house dressing.'
+        }
+      ],
+      sauces: [
+        {
+          img: 'p1.jpeg',
+          nameAr: 'ديناميت صوص',
+          nameEn: 'Dynamite Sauce',
+          price: 10,
+          descAr: 'صوص كريمي غني بلمسة حارة مميزة.',
+          descEn: 'Rich creamy sauce with a spicy kick.'
+        },
+        {
+          img: 'p2.jpeg',
+          nameAr: 'سبايسي مايو',
+          nameEn: 'Spicy Mayo',
+          price: 10,
+          descAr: 'مايونيز ناعم متبل بنكهة حارة متوازنة.',
+          descEn: 'Smooth mayonnaise blended with balanced heat.'
+        },
+        {
+          img: 'p3.jpeg',
+          nameAr: 'جارليك مايو',
+          nameEn: 'Garlic Mayo',
+          price: 10,
+          descAr: 'مايونيز كريمي بنكهة الثوم الخفيف.',
+          descEn: 'Creamy mayonnaise infused with light garlic.'
+        },
+        {
+          img: 'p4.jpeg',
+          nameAr: 'ترياكي حار',
+          nameEn: 'Spicy Teriyaki',
+          price: 10,
+          descAr: 'مزيج مثالي بين الطعم الحلو والحار.',
+          descEn: 'Sweet and spicy glazed teriyaki sauce.'
+        },
+        {
+          img: 'p5.jpeg',
+          nameAr: 'ترياكي كلاسيك',
+          nameEn: 'Classic Teriyaki',
+          price: 10,
+          descAr: 'صوص ترياكي ياباني حلو ومالح.',
+          descEn: 'Classic sweet and savory Japanese teriyaki.'
+        },
+        {
+          img: 'p6.jpeg',
+          nameAr: 'إضافة داخل الرول',
+          nameEn: 'Extra Roll Filling',
+          price: 1,
+          descAr: 'اختار إضافة إضافية: خيار، جزر، أفوكادو، أو جبنة كريمي.',
+          descEn: 'Add extra cucumber, carrot, avocado, or cream cheese.'
+        },
+        {
+          img: 'p7.jpeg',
+          nameAr: 'شوبستكس (أعواد أكل)',
+          nameEn: 'Chopsticks',
+          price: 5,
+          descAr: 'أعواد أكل خشبية جاهزة للطلب.',
+          descEn: 'Wooden chopsticks pair.'
+        }
+      ]
+    };
+
+    function renderSection(items, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => `
+        <article class="card ${containerId === 'sauces-grid' ? 'sauce-card' : ''}">
+          <div class="card-img-wrapper">
+            <img class="card-img" src="${item.img}" alt="${item.nameAr}" loading="lazy">
+          </div>
+          <div class="card-content">
+            <div class="title-row">
+              <div class="card-title-ar">${item.nameAr}</div>
+              <div class="card-price">${item.price} ج.م</div>
+            </div>
+            <div class="card-title-en">${item.nameEn}</div>
+            <p class="card-desc">${item.descAr}</p>
+            <p class="card-desc-en">${item.descEn}</p>
+            <button class="btn-add" onclick="addToCart('${item.nameAr}', ${item.price})">+ إضافة للسلة</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderSection(menuData.sushi, 'sushi-grid');
+    renderSection(menuData.noodles, 'noodles-grid');
+    renderSection(menuData.salads, 'salads-grid');
+    renderSection(menuData.sauces, 'sauces-grid');
+
+    let cart = JSON.parse(localStorage.getItem('sushiCart')) || [];
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const itemsEl = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+
+      countEl.textContent = cart.length;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = 'السلة فارغة حالياً — أضف أصنافك من المنيو بالأعلى.';
+        itemsEl.style.textAlign = 'center';
+        totalEl.textContent = '0 ج.م';
+        return;
+      }
+
+      let total = 0;
+      itemsEl.style.textAlign = 'right';
+      itemsEl.innerHTML = cart.map((item, i) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <span>${item.name}</span>
+            <span>
+              <strong>${item.price} ج.م</strong>
+              <button class="btn-remove" onclick="removeFromCart(${i})">حذف</button>
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `${total} ج.م`;
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      localStorage.setItem('sushiCart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('sushiCart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function sendToWhatsApp() {
+      const name = document.getElementById('customerName').value.trim();
+      const address = document.getElementById('deliveryAddress').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+
+      if (cart.length === 0) {
+        alert('السلة فارغة! أضف صنف واحد على الأقل.');
+        return;
+      }
+      if (!name || !address) {
+        alert('من فضلك أدخل الاسم وعنوان التوصيل داخل جمصه.');
+        return;
+      }
+
+      let total = 0;
+      const itemsText = cart.map((item, idx) => {
+        total += item.price;
+        return `${idx + 1}. ${item.name} — ${item.price} ج.م`;
+      }).join('\n');
+
+      const message =
+`*طلب جديد - Sushi & Noodles (جمصه)* 🍣🍜
+
+*الاسم:* ${name}
+*العنوان (داخل جمصه):* ${address}
+*طريقة الدفع:* ${payment}
+${notes ? `*ملاحظات:* ${notes}\n` : ''}
+*الأصناف:*
+${itemsText}
+
+*الإجمالي:* ${total} ج.م`;
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    updateCartUI();
+  </script>
+</body>
+</html>
